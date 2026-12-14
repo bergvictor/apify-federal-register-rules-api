@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US Federal Register Rules & Executive Orders Run Summary",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Summary JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "documents": {
+      "type": "string",
+      "title": "Extracted Federal Register Documents Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

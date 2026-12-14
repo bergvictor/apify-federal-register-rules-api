@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "federal-register-rules-executive-orders-api",
+  "title": "US Federal Register Rules & Executive Orders API",
+  "description": "Fast zero-proxy US Federal Register API: extract Executive Orders, Final & Proposed Rules, agency slugs, CFR refs, comment deadlines & onlyNew alerts at $5/1k.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

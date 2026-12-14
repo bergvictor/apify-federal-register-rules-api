@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "US Federal Register Rules & Executive Orders",
+      "transformation": {
+        "fields": [
+          "documentNumber",
+          "publicationDate",
+          "type",
+          "subtype",
+          "executiveOrderNumber",
+          "title",
+          "agencies",
+          "significant",
+          "effectiveOn",
+          "commentsCloseOn",
+          "cfrReferences",
+          "citation",
+          "htmlUrl",
+          "pdfUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "documentNumber": { "label": "Doc #", "format": "text" },
+          "publicationDate": { "label": "Published", "format": "text" },
+          "type": { "label": "Type", "format": "text" },
+          "subtype": { "label": "Subtype", "format": "text" },
+          "executiveOrderNumber": { "label": "EO #", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "agencies": { "label": "Agencies", "format": "array" },
+          "significant": { "label": "Significant", "format": "boolean" },
+          "effectiveOn": { "label": "Effective", "format": "text" },
+          "commentsCloseOn": { "label": "Comments Due", "format": "text" },
+          "cfrReferences": { "label": "CFR Refs", "format": "array" },
+          "citation": { "label": "Citation", "format": "text" },
+          "htmlUrl": { "label": "HTML", "format": "link" },
+          "pdfUrl": { "label": "PDF", "format": "link" }
+        }
+      }
+    }
+  }
+}

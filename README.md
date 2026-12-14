@@ -1,0 +1,127 @@
+# US Federal Register Rules & Executive Orders API
+
+Fast, zero-proxy **US Federal Register API & scraper** — pull Presidential Executive Orders, Final Rules, Proposed Rules, Agency Notices, CFR citations, docket IDs, effective dates, public comment deadlines, and economically significant rule flags straight from the official US Government Federal Register REST API at **`$5 / 1,000` documents** (`$0.005/document`, `$0/mo` minimum).
+
+Built for **compliance teams, legal & RegTech desks, GovCon analysts, macro/event-driven traders, and n8n / MCP AI workflows** that need real-time US regulatory intelligence without paying `$300-$1,500/mo` for enterprise policy trackers.
+
+---
+
+## Why Use This API vs Enterprise Regulatory Tracking Platforms
+
+| Feature | This Actor (`vimplement`) | Bloomberg Government | FiscalNote / Regology | DIY Federal Register Polling |
+| --- | --- | --- | --- | --- |
+| **Pricing** | **`$5 / 1,000` documents** (`$0.005/doc`, `$0/mo`) | `$500+/mo` annual seat | `$300 - $1,500+/mo` contract | Engineering & hosting time |
+| **Data Source** | Official `federalregister.gov/api/v1` | Federal Register + curated | Federal Register + curated | Federal Register |
+| **Proxies / API Keys** | **None required** | Enterprise license | Enterprise license | Custom script required |
+| **Economically Significant Filter** | **Built-in (`significantOnly`)** | Yes | Yes | Manual query params |
+| **Cross-Run `onlyNew` Alerts** | **Built-in KV deduplication** (`seen_document_numbers`) | Email alerts only | Email alerts only | DIY database |
+| **Agency Alias Normalization** | **Auto-normalizes `SEC`, `FDA`, `department-of-defense`, etc.** | UI dropdown | UI dropdown | Strict slugs (HTTP 400 on typos) |
+| **MCP + n8n Native** | **Yes** (1-click Apify MCP URL + JSON REST API) | No | Custom webhook | Custom HTTP |
+
+## What This Actor Extracts
+
+- **Official Zero-Proxy Pipeline:** Queries `https://www.federalregister.gov/api/v1/documents.json` with explicit analyst `fields[]` so every document includes `effectiveOn`, `commentsCloseOn`, `significant`, `executiveOrderNumber`, `cfrReferences`, `docketIds`, `citation`, and full-text HTML/PDF links in a single paginated pass.
+- **Presidential Executive Orders & Proclamations:** Filter `documentTypes: ["PRESDOCU"]` and optional `presidentialDocTypes` (`executive_order`, `proclamation`, `memorandum`, `determination`, `notice`, `presidential_order`) with structured `executiveOrderNumber` extraction.
+- **Economically Significant Rules (`significantOnly`):** One toggle isolates Executive Order 12866 significant rules — the highest-impact regulatory changes moving markets, healthcare, fintech, energy, and defense.
+- **Smart Agency Filtering:** Filter by official slugs (`securities-and-exchange-commission`, `food-and-drug-administration`, `environmental-protection-agency`, `federal-trade-commission`, `defense-department`) or shorthand (`SEC`, `FDA`, `EPA`, `FTC`, `DOD`, `department-of-defense`) — automatically normalized to valid Federal Register slugs.
+- **Cross-Run Deduplication (`onlyNew`):** Stores seen `documentNumber` IDs in an Apify named Key-Value Store (`seen_document_numbers`) so daily or hourly n8n schedules emit **only newly published rules and executive orders**.
+
+## Transparent Pay-Per-Event Pricing
+
+- **Actor start:** `$0.001`
+- **Per extracted document (`document`):** `$0.005` (`$5` per `1,000` documents — previously seen documents skipped by `onlyNew` are free).
+
+## Example Input
+
+```json
+{
+  "query": "",
+  "documentTypes": [
+    "RULE",
+    "PRORULE",
+    "PRESDOCU"
+  ],
+  "presidentialDocTypes": [],
+  "agencies": [],
+  "significantOnly": false,
+  "daysBack": 30,
+  "onlyNew": false,
+  "maxDocuments": 50
+}
+```
+
+## Example Output Item
+
+```json
+{
+  "documentNumber": "2026-25387",
+  "title": "Streamlining Mortgage Servicing for Borrowers Experiencing Payment Difficulties; Regulation X",
+  "type": "Rule",
+  "subtype": null,
+  "executiveOrderNumber": null,
+  "publicationDate": "2026-12-14",
+  "effectiveOn": "2027-03-01",
+  "commentsCloseOn": null,
+  "agencies": [
+    "Consumer Financial Protection Bureau"
+  ],
+  "agencySlugs": [
+    "consumer-financial-protection-bureau"
+  ],
+  "significant": true,
+  "abstract": "The Consumer Financial Protection Bureau (Bureau or CFPB) is amending Regulation X to streamline the loss mitigation review process.",
+  "action": "Final rule.",
+  "cfrReferences": [
+    "12 CFR 1024"
+  ],
+  "docketIds": [
+    "Docket No. CFPB-2024-0024"
+  ],
+  "citation": "91 FR 82558",
+  "htmlUrl": "https://www.federalregister.gov/documents/2026/12/14/2026-25387/streamlining-mortgage-servicing-for-borrowers-experiencing-payment-difficulties-regulation-x",
+  "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-12-14/pdf/2026-25387.pdf",
+  "bodyHtmlUrl": "https://www.federalregister.gov/documents/full_text/html/2026/12/14/2026-25387.html",
+  "publicInspectionPdfUrl": null
+}
+```
+
+## Quickstart: Python
+
+```python
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("vimplement/federal-register-rules-executive-orders-api").call(
+    run_input={
+        "documentTypes": ["RULE", "PRESDOCU"],
+        "significantOnly": True,
+        "daysBack": 30,
+        "maxDocuments": 25,
+    }
+)
+for doc in client.dataset(run["defaultDatasetId"]).iterate_items():
+    eo = f" [EO {doc['executiveOrderNumber']}]" if doc["executiveOrderNumber"] else ""
+    print(f"{doc['publicationDate']} | {doc['type']}{eo} | {doc['title']} ({doc['htmlUrl']})")
+```
+
+## Quickstart: n8n & MCP (Claude Desktop, Cursor, Windsurf)
+
+Connect directly to AI agents via Apify's hosted MCP Server:
+
+```text
+https://mcp.apify.com/?actors=vimplement/federal-register-rules-executive-orders-api
+```
+
+**n8n Daily Regulatory Alert Setup:**
+1. Add the **Apify -> Run Actor and Get Dataset Items** node (or `POST https://api.apify.com/v2/acts/vimplement~federal-register-rules-executive-orders-api/run-sync-get-dataset-items?token=YOUR_TOKEN`).
+2. Set `onlyNew: true`, `daysBack: 7`, and your target `agencies` (e.g. `["SEC", "FDA", "FTC"]`) or `query` (e.g. `"artificial intelligence"`, `"tariffs"`).
+3. Route newly published Executive Orders, Final Rules, and open comment deadlines straight to Slack, Microsoft Teams, email digests, Notion, or your compliance database.
+
+---
+
+## Free Tools, n8n Templates & Done-For-You Automation
+
+- **[15 Free Live Browser Tools](https://vimplement-tools.pages.dev)** — instant no-signup lookups & checkers right in your browser.
+- **[16 Free n8n Workflows](https://github.com/bergvictor/vimplement-mcp-toolkit)** — ready-to-import n8n JSON templates & MCP configs for compliance, finance, lead gen, and monitoring.
+- **[18+ Zero-Proxy Apify APIs](https://apify.com/vimplement)** — SEC Form 13F Hedge Fund Holdings (`$6/1k`), SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4/1k`), and more.
+- **Need a custom Federal Register compliance monitor or executive-order alert wired into your stack?** Book a **[$299 flat 48h setup](https://www.vimplement.com/en/book?need=weekly-workflow&service=aiAutomation)** — live in 48 hours, fixed price, no retainers.

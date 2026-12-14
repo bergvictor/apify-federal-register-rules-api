@@ -1,0 +1,79 @@
+{
+  "title": "US Federal Register Rules & Executive Orders API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Full-Text Keyword Search (Optional)",
+      "type": "string",
+      "description": "Optional full-text keyword or phrase query across Federal Register documents (e.g. 'artificial intelligence', 'tariffs', 'cybersecurity', 'cryptocurrency'). Leave empty to fetch the latest matching rules and executive orders.",
+      "editor": "textfield",
+      "prefill": "",
+      "default": ""
+    },
+    "documentTypes": {
+      "title": "Document Types",
+      "type": "array",
+      "description": "Federal Register document types: RULE (Final Rule), PRORULE (Proposed Rule), PRESDOCU (Presidential Document / Executive Order), NOTICE (Agency Notice).",
+      "editor": "stringList",
+      "prefill": [
+        "RULE",
+        "PRORULE",
+        "PRESDOCU"
+      ],
+      "default": [
+        "RULE",
+        "PRORULE",
+        "PRESDOCU"
+      ]
+    },
+    "presidentialDocTypes": {
+      "title": "Presidential Document Subtypes (Optional)",
+      "type": "array",
+      "description": "Optional subtype filter for PRESDOCU documents: executive_order, proclamation, memorandum, determination, notice, presidential_order, other.",
+      "editor": "stringList",
+      "prefill": [],
+      "default": []
+    },
+    "agencies": {
+      "title": "Federal Agency Slugs (Optional)",
+      "type": "array",
+      "description": "Optional agency slugs (e.g. 'securities-and-exchange-commission', 'food-and-drug-administration', 'environmental-protection-agency', 'federal-trade-commission', 'defense-department'). Common aliases like 'department-of-defense' or acronyms like 'SEC', 'FDA', 'EPA', 'FTC' are automatically normalized.",
+      "editor": "stringList",
+      "prefill": [],
+      "default": []
+    },
+    "significantOnly": {
+      "title": "Economically Significant Rules Only",
+      "type": "boolean",
+      "description": "When enabled, returns only rules designated as significant under Executive Order 12866 (conditions[significant]=1).",
+      "prefill": false,
+      "default": false
+    },
+    "daysBack": {
+      "title": "Publication Window (Days Back)",
+      "type": "integer",
+      "description": "Fetch documents published within the last N days (1 to 365).",
+      "minimum": 1,
+      "maximum": 365,
+      "prefill": 30,
+      "default": 30
+    },
+    "onlyNew": {
+      "title": "Only New Documents (Cross-Run Deduplication)",
+      "type": "boolean",
+      "description": "Persist seen document numbers in an Apify named Key-Value Store (seen_document_numbers) so scheduled n8n/MCP alerts only emit newly published rules and executive orders.",
+      "prefill": false,
+      "default": false
+    },
+    "maxDocuments": {
+      "title": "Max Documents",
+      "type": "integer",
+      "description": "Maximum number of Federal Register documents to extract (1 to 1000).",
+      "minimum": 1,
+      "maximum": 1000,
+      "prefill": 50,
+      "default": 50
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "query": "",
+  "documentTypes": [
+    "RULE",
+    "PRORULE",
+    "PRESDOCU"
+  ],
+  "presidentialDocTypes": [],
+  "agencies": [],
+  "significantOnly": false,
+  "daysBack": 30,
+  "onlyNew": false,
+  "maxDocuments": 50
+}
