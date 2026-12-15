@@ -121,11 +121,11 @@ https://mcp.apify.com/?actors=vimplement/federal-register-rules-executive-orders
 
 ## Official Global MCP Registry & Interactive Setup Hubs
 
-Connect this Actor alongside all **20 Zero-Proxy Apify APIs** in seconds:
+Connect this Actor alongside all **22 Zero-Proxy Apify APIs** in seconds:
 
 - **Official Global MCP Registry:** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
 - **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Cursor, VS Code, Windsurf, and n8n.
-- **19 Free Importable n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
-- **18 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups & checkers right in your browser.
-- **20 Zero-Proxy Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 13F Hedge Fund Holdings (`$6/1k`), SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
-- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom Federal Register compliance monitor or executive-order alert](https://www.vimplement.com/en/book?need=weekly-workflow&service=aiAutomation) — live in 48 hours, fixed price, no retainers.
+- **21 Free Importable n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
+- **20 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups & checkers right in your browser.
+- **22 Zero-Proxy Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 13F Hedge Fund Holdings (`$6/1k`), SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
+- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom Federal Register compliance monitor or executive-order alert](https://vimplement-tools.pages.dev/dfy-setup/) — live in 48 hours, fixed price, no retainers.
