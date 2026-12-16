@@ -2,21 +2,43 @@
 
 Fast, zero-proxy **US Federal Register API & scraper** — pull Presidential Executive Orders, Final Rules, Proposed Rules, Agency Notices, CFR citations, docket IDs, effective dates, public comment deadlines, and economically significant rule flags straight from the official US Government Federal Register REST API at **`$5 / 1,000` documents** (`$0.005/document`, `$0/mo` minimum).
 
-Built for **compliance teams, legal & RegTech desks, GovCon analysts, macro/event-driven traders, and n8n / MCP AI workflows** that need real-time US regulatory intelligence without paying `$300-$1,500/mo` for enterprise policy trackers.
+> **Try free & compare before you automate:**
+> - **Free Live Browser Checker (zero signup):** [Free US Federal Register Rules & Executive Orders Lookup](https://vimplement-tools.pages.dev/federal-register/)
+> - **BOFU Comparisons:** [Compliance & RegTech API Suite](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/) · [GovCon & Public Tenders API Suite](https://vimplement-tools.pages.dev/govcon-tenders-api/)
+> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Done-For-You 48h Pipeline Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/?preset=ofac)
 
----
+## Why Use This API vs FiscalNote, LexisNexis & PoliticoPro
 
-## Why Use This API vs Enterprise Regulatory Tracking Platforms
-
-| Feature | This Actor (`vimplement`) | Bloomberg Government | FiscalNote / Regology | DIY Federal Register Polling |
+| Feature | This Actor (`vimplement`) | FiscalNote / LexisNexis | PoliticoPro | DIY Federal Register Polling |
 | --- | --- | --- | --- | --- |
-| **Pricing** | **`$5 / 1,000` documents** (`$0.005/doc`, `$0/mo`) | `$500+/mo` annual seat | `$300 - $1,500+/mo` contract | Engineering & hosting time |
-| **Data Source** | Official `federalregister.gov/api/v1` | Federal Register + curated | Federal Register + curated | Federal Register |
+| **Pricing** | **`$5 / 1,000` documents** (`$0.005/doc`, `$0/mo`) | `$300–$1,500+/mo` annual contract | `$500+/mo` enterprise seat | Engineering & hosting time |
+| **Data Source** | **Official `federalregister.gov/api/v1`** | Federal Register + curated | Curated policy feed | Federal Register |
 | **Proxies / API Keys** | **None required** | Enterprise license | Enterprise license | Custom script required |
-| **Economically Significant Filter** | **Built-in (`significantOnly`)** | Yes | Yes | Manual query params |
-| **Cross-Run `onlyNew` Alerts** | **Built-in KV deduplication** (`seen_document_numbers`) | Email alerts only | Email alerts only | DIY database |
-| **Agency Alias Normalization** | **Auto-normalizes `SEC`, `FDA`, `department-of-defense`, etc.** | UI dropdown | UI dropdown | Strict slugs (HTTP 400 on typos) |
-| **MCP + n8n Native** | **Yes** (1-click Apify MCP URL + JSON REST API) | No | Custom webhook | Custom HTTP |
+| **EO 12866 Significant Filter** | **Built-in (`significantOnly`)** | Yes | Yes | Manual query params |
+| **Agency Alias Normalization** | **Auto-normalizes `SEC`, `FDA`, `DOD`, `department-of-defense`** | UI dropdown | UI dropdown | Strict slugs (HTTP 400 on typos) |
+| **Delta Deduplication (`onlyNew`)** | **Built-in KV store (`seen_document_numbers`, dupes free)** | Email alerts only | Email alerts only | DIY database |
+| **MCP + n8n Native** | **Yes** (Official MCP Registry + MIT n8n workflows) | Custom webhook | No native MCP | Custom HTTP glue |
+
+## 10-Second Claude Code / Cursor MCP Setup
+
+Add this to Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf (or generate multi-Actor configs at **[vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/)**):
+
+```json
+{
+  "mcpServers": {
+    "federal-register": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?actors=vimplement/federal-register-rules-executive-orders-api",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+- **n8n Synchronous Endpoint:** `POST https://api.apify.com/v2/acts/vimplement~federal-register-rules-executive-orders-api/run-sync-get-dataset-items`
+- **Done-For-You 48h RegTech Pipeline (`$299` flat):** [Get daily Executive Order & Final Rule alerts wired into Slack, Teams, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=ofac) — `$0` retainer.
 
 ## What This Actor Extracts
 
@@ -104,15 +126,8 @@ for doc in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(f"{doc['publicationDate']} | {doc['type']}{eo} | {doc['title']} ({doc['htmlUrl']})")
 ```
 
-## Quickstart: n8n & MCP (Claude Desktop, Cursor, Windsurf)
+## Quickstart: n8n Daily Regulatory Alerts
 
-Connect directly to AI agents via Apify's hosted MCP Server:
-
-```text
-https://mcp.apify.com/?actors=vimplement/federal-register-rules-executive-orders-api
-```
-
-**n8n Daily Regulatory Alert Setup:**
 1. Add the **Apify -> Run Actor and Get Dataset Items** node (or `POST https://api.apify.com/v2/acts/vimplement~federal-register-rules-executive-orders-api/run-sync-get-dataset-items?token=YOUR_TOKEN`).
 2. Set `onlyNew: true`, `daysBack: 7`, and your target `agencies` (e.g. `["SEC", "FDA", "FTC"]`) or `query` (e.g. `"artificial intelligence"`, `"tariffs"`).
 3. Route newly published Executive Orders, Final Rules, and open comment deadlines straight to Slack, Microsoft Teams, email digests, Notion, or your compliance database.
@@ -121,11 +136,11 @@ https://mcp.apify.com/?actors=vimplement/federal-register-rules-executive-orders
 
 ## Official Global MCP Registry & Interactive Setup Hubs
 
-Connect this Actor alongside all **22 Zero-Proxy Apify APIs** in seconds:
+Connect this Actor alongside all **22 Live APIs** in seconds:
 
-- **Official Global MCP Registry:** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
-- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Cursor, VS Code, Windsurf, and n8n.
-- **21 Free Importable n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
-- **20 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups & checkers right in your browser.
-- **22 Zero-Proxy Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 13F Hedge Fund Holdings (`$6/1k`), SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
-- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom Federal Register compliance monitor or executive-order alert](https://vimplement-tools.pages.dev/dfy-setup/) — live in 48 hours, fixed price, no retainers.
+- **Official Global MCP Registry (`v1.22.0`):** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
+- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, and n8n.
+- **22 Free MIT n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
+- **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups right in your browser, including our [US Federal Register Live Checker](https://vimplement-tools.pages.dev/federal-register/).
+- **22 Live Zero-Proxy Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 13F Hedge Fund Holdings (`$6/1k`), SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
+- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom Federal Register compliance monitor or executive-order alert](https://vimplement-tools.pages.dev/dfy-setup/?preset=ofac) — live in 48 hours, fixed price, no retainers.
