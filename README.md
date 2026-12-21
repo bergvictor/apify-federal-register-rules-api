@@ -4,8 +4,8 @@ Fast, zero-proxy **US Federal Register API & scraper** — pull Presidential Exe
 
 > **Try free & compare before you automate:**
 > - **Free Live Browser Checker (zero signup):** [Free US Federal Register Rules & Executive Orders Lookup](https://vimplement-tools.pages.dev/federal-register/)
-> - **BOFU Comparisons:** [Compliance & RegTech API Suite](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/) · [GovCon & Public Tenders API Suite](https://vimplement-tools.pages.dev/govcon-tenders-api/)
-> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Done-For-You 48h Pipeline Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/?preset=ofac)
+> - **Technical Guide & Comparisons:** [US Federal Register API Python Tutorial (Executive Orders & EO 12866 Alerts)](https://vimplement-tools.pages.dev/guides/federal-register-api-python-executive-orders-alerts/) · [Compliance & RegTech API Suite](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/) · [GovCon & Public Tenders API Suite](https://vimplement-tools.pages.dev/govcon-tenders-api/)
+> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Async Done-For-You 48h Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon)
 
 ## Why Use This API vs FiscalNote, LexisNexis & PoliticoPro
 
@@ -38,7 +38,7 @@ Add this to Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf (or genera
 ```
 
 - **n8n Synchronous Endpoint:** `POST https://api.apify.com/v2/acts/vimplement~federal-register-rules-executive-orders-api/run-sync-get-dataset-items`
-- **Done-For-You 48h RegTech Pipeline (`$299` flat):** [Get daily Executive Order & Final Rule alerts wired into Slack, Teams, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=ofac) — `$0` retainer.
+- **Optional Done-For-You 48h Async RegTech Pipeline (`$299` flat):** [Request an async Executive Order & Final Rule alert setup wired into Slack, Teams, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) — `$0` retainer, no calls required.
 
 ## What This Actor Extracts
 
@@ -141,6 +141,7 @@ Connect this Actor alongside all **22 Live APIs** in seconds:
 - **Official Global MCP Registry (`v1.22.0`):** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
 - **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, and n8n.
 - **22 Free MIT n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
+- **Python Technical Guide:** [US Federal Register API Python Tutorial (Executive Orders & EO 12866 Alerts)](https://vimplement-tools.pages.dev/guides/federal-register-api-python-executive-orders-alerts/) — agency filtering, comment-deadline tracking & automated alert pipelines.
 - **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups right in your browser, including our [US Federal Register Live Checker](https://vimplement-tools.pages.dev/federal-register/).
 - **22 Live Zero-Proxy Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 13F Hedge Fund Holdings (`$6/1k`), SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
-- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom Federal Register compliance monitor or executive-order alert](https://vimplement-tools.pages.dev/dfy-setup/?preset=ofac) — live in 48 hours, fixed price, no retainers.
+- **Optional Done-For-You 48h Async Pipeline Setup (`$299` flat):** [Request an async Federal Register compliance monitor or executive-order alert setup](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) — delivered async in 48 hours, fixed price, no calls or retainers.
