@@ -1,6 +1,6 @@
 # US Federal Register Rules & Executive Orders API
 
-Fast, zero-proxy **US Federal Register API & scraper** — pull Presidential Executive Orders, Final Rules, Proposed Rules, Agency Notices, CFR citations, docket IDs, effective dates, public comment deadlines, and economically significant rule flags straight from the official US Government Federal Register REST API at **`$5 / 1,000` documents** (`$0.005/document`, `$0/mo` minimum).
+Fast, zero-proxy **US Federal Register API & scraper** — pull Presidential Executive Orders, Final Rules, Proposed Rules, Agency Notices, CFR citations, docket IDs, effective dates, public comment deadlines, and economically significant rule flags straight from the official US Government Federal Register REST API at **`$2.50 / 1,000` documents** (`$0.0025/document` on Free; down to **`$1.50 / 1,000`** on Gold — up to 40% off, `$0.00005` start, `$0/mo` minimum).
 
 > **Try free & compare before you automate:**
 > - **Free Live Browser Checker (zero signup):** [Free US Federal Register Rules & Executive Orders Lookup](https://vimplement-tools.pages.dev/federal-register/)
@@ -11,7 +11,7 @@ Fast, zero-proxy **US Federal Register API & scraper** — pull Presidential Exe
 
 | Feature | This Actor (`vimplement`) | FiscalNote / LexisNexis | PoliticoPro | DIY Federal Register Polling |
 | --- | --- | --- | --- | --- |
-| **Pricing** | **`$5 / 1,000` documents** (`$0.005/doc`, `$0/mo`) | `$300–$1,500+/mo` annual contract | `$500+/mo` enterprise seat | Engineering & hosting time |
+| **Pricing** | **`$2.50 / 1,000` documents** (`$0.0025/doc`; Gold **`$1.50/1k`**, `$0.00005` start, `$0/mo`) | `$300–$1,500+/mo` annual contract | `$500+/mo` enterprise seat | Engineering & hosting time |
 | **Data Source** | **Official `federalregister.gov/api/v1`** | Federal Register + curated | Curated policy feed | Federal Register |
 | **Proxies / API Keys** | **None required** | Enterprise license | Enterprise license | Custom script required |
 | **EO 12866 Significant Filter** | **Built-in (`significantOnly`)** | Yes | Yes | Manual query params |
@@ -50,8 +50,17 @@ Add this to Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf (or genera
 
 ## Transparent Pay-Per-Event Pricing
 
-- **Actor start:** `$0.001`
-- **Per extracted document (`document`):** `$0.005` (`$5` per `1,000` documents — previously seen documents skipped by `onlyNew` are free).
+- **Actor start (`apify-actor-start`):** `$0.00005` per run (per GB memory, min 1 event)
+- **Per extracted document (`document`):** previously seen documents skipped by `onlyNew` are free, with automatic Apify tier discounts up to **40% off**
+
+| Apify Plan Tier | Per Document (`document`) | Per 1,000 Documents | Volume Discount |
+| --- | --- | --- | --- |
+| **FREE** | `$0.0025` | **`$2.50`** | Standard |
+| **BRONZE** | `$0.0021` | **`$2.10`** | 16% off |
+| **SILVER** | `$0.00175` | **`$1.75`** | 30% off |
+| **GOLD / PLATINUM / DIAMOND** | `$0.0015` | **`$1.50`** | **40% off** |
+
+> **Cost example:** Extracting `1,000` US Federal Register Executive Orders, Final Rules & Notices costs **`$2.50`** on Free (or **`$1.50`** on Gold) + `$0.00005` start — vs `$300–$1,500+/mo` on FiscalNote or LexisNexis.
 
 ## Example Input
 
@@ -143,5 +152,5 @@ Connect this Actor alongside all **22 Live APIs** in seconds:
 - **22 Free MIT n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
 - **Python Technical Guide:** [US Federal Register API Python Tutorial (Executive Orders & EO 12866 Alerts)](https://vimplement-tools.pages.dev/guides/federal-register-api-python-executive-orders-alerts/) — agency filtering, comment-deadline tracking & automated alert pipelines.
 - **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups right in your browser, including our [US Federal Register Live Checker](https://vimplement-tools.pages.dev/federal-register/).
-- **22 Live Zero-Proxy Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 13F Hedge Fund Holdings (`$6/1k`), SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
+- **22 Live Zero-Proxy Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 13F Hedge Fund Holdings (`$3/1k`), SEC Form 4 Insider Trades (`$3.50/1k`), SEC Form 8-K Material Events (`$3/1k`), SEC Form D Startup Funding (`$4/1k`), USASpending (`$3/1k`), SAM.gov (`$3/1k`), ClinicalTrials.gov (`$2.50/1k`), OpenFDA (`$2.50/1k`), and more.
 - **Optional Done-For-You 48h Async Pipeline Setup (`$299` flat):** [Request an async Federal Register compliance monitor or executive-order alert setup](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) — delivered async in 48 hours, fixed price, no calls or retainers.
