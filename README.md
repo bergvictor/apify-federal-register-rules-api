@@ -1,5 +1,8 @@
 # US Federal Register Rules & Executive Orders API
 
+[![Watch 60s Live Demo on YouTube](https://img.youtube.com/vi/NbVoSzd7xgM/maxresdefault.jpg)](https://youtu.be/NbVoSzd7xgM)
+> **Watch the live walkthrough:** [US Federal Register Rules & Executive Orders API ($5/1k | n8n + MCP Demo)](https://youtu.be/NbVoSzd7xgM)
+
 Fast, zero-proxy **US Federal Register API & scraper** — pull Presidential Executive Orders, Final Rules, Proposed Rules, Agency Notices, CFR citations, docket IDs, effective dates, public comment deadlines, and economically significant rule flags straight from the official US Government Federal Register REST API at **`$2.50 / 1,000` documents** (`$0.0025/document` on Free; down to **`$1.50 / 1,000`** on Gold — up to 40% off, `$0.00005` start, `$0/mo` minimum).
 
 > **Try free & compare before you automate:**
